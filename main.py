@@ -1,32 +1,32 @@
-#!/usr/bin/env python3
-"""u-quiet-sparrow-22-9206-grandma-s-funniest-one-liner-5888f37e -- make.fun entry for "Grandma's Funniest One-Liner".
+"""Grandma's one-liner, typed with one finger, delivered by script.
 
-The entry text is grandma's voice in one read: one-finger typing turned into a legal debt of a visit and a casserole, the classic guilt trip with a fresh twist.
-
-This program writes that text, byte for byte, to <output>/entry.txt,
-so every run produces the exact same file: deterministic, no network,
-no randomness, no clock. Python 3.13, standard library only.
-The text is 92 characters, inside the gate of 1 to 120.
-
-Outside the grader's sandbox, MAKEFUN_OUTPUT_DIR stands in for
-/output:
-    mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
+The line below is final. This program simply writes it to the entry
+file the grader opens, identically on every run, with nothing added
+and nothing taken away.
 """
 
 import os
 from pathlib import Path
 
-ENTRY = 'Sweetheart, I typed this with one finger, so you now legally owe me a visit and a casserole.'
+
+LINE = (
+    "Sweetheart, I typed this with one finger, so you now legally "
+    "owe me a visit and a casserole."
+)
+
+
+def entry_path() -> Path:
+    """Where the entry belongs; test runs may redirect the folder."""
+    root = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    return Path(root) / "entry.txt"
 
 
 def main() -> None:
-    os.umask(0o022)
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_dir.chmod(0o755)
-    entry_file = out_dir / "entry.txt"
-    entry_file.write_text(ENTRY, encoding="utf-8")
-    entry_file.chmod(0o644)
+    assert 1 <= len(LINE) <= 120  # gate: at most 120 characters
+    path = entry_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(LINE, encoding="utf-8")  # no trailing newline
+    os.chmod(path, 0o644)
 
 
 if __name__ == "__main__":
